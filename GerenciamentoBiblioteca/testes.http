@@ -1,0 +1,26 @@
+### Cadastrar livro
+POST http://localhost:3000/api/livros
+Content-Type: application/json
+
+{
+    "titulo": "Dom Casmurro",
+    "isbn": "9786555320350",
+    "anoPublicacao": 1899,
+    "quantidade": 5,
+    "descricao": "Romance de Machado de Assis."
+}
+
+### Listar livros
+GET http://localhost:3000/api/livros
+
+### Atualizar livro
+PUT http://localhost:3000/api/livros/1
+Content-Type: application/json
+
+{
+    "titulo": "Dom Casmurro - Edição Atualizada",
+    "quantidade": 10
+}
+
+### Excluir livro
+DELETE http://localhost:3000/api/livros/7
