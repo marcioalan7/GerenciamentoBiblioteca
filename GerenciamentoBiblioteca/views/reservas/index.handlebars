@@ -1,0 +1,59 @@
+
+<div class="d-flex justify-content-between mb-4">
+    <h2>Reservas</h2>
+    {{#if ehAdmin}}
+    <a href="/reservas/cadastrar" class="btn btn-primary">
+        Nova reserva
+    </a>
+    {{/if}}
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Leitor</th>
+            <th>Livro</th>
+            <th>Data da reserva</th>
+            <th>Expiração</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{#each reservas}}
+        <tr>
+            <td>{{this.id}}</td>
+            <td>{{this.leitor.nome}}</td>
+            <td>{{this.livro.titulo}}</td>
+            <td>{{this.dataReserva}}</td>
+            <td>{{this.dataExpiracao}}</td>
+            <td>{{this.status}}</td>
+
+            <td>
+                 {{#if ehAdmin}}
+                <a href="/reservas/{{this.id}}/editar"
+                   class="btn btn-warning btn-sm">
+                    Editar
+                </a>
+
+                <form action="/reservas/{{this.id}}/excluir?_method=DELETE"
+                      method="POST"
+                      class="d-inline"
+                      onsubmit="return confirm('Deseja excluir esta reserva?')">
+
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        Excluir
+                    </button>
+                </form>
+                 {{/if}}
+            </td>
+        </tr>
+        {{else}}
+        <tr>
+            <td colspan="7">Nenhuma reserva cadastrada.</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

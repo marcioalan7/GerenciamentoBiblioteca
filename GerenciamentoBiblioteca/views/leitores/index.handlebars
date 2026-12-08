@@ -1,0 +1,50 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-4">
+    {{#if ehAdmin}}
+        <h2>Leitores</h2>
+        <a href="/leitores/cadastrar" class="btn btn-primary">Novo leitor</a>
+    {{/if}}
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Telefone</th>
+                <th>Documento</th>
+                <th>Endereço</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each leitores}}
+            <tr>
+                <td>{{this.id}}</td>
+                <td>{{this.nome}}</td>
+                <td>{{this.email}}</td>
+                <td>{{this.telefone}}</td>
+                <td>{{this.documento}}</td>
+                <td>{{this.endereco}}</td>
+                <td>
+                     {{#if ehAdmin}}
+                    <a href="/leitores/{{this.id}}/editar"
+                       class="btn btn-warning btn-sm">Editar</a>
+
+                    <form action="/leitores/{{this.id}}/excluir?_method=DELETE"
+                          method="POST" class="d-inline"
+                          onsubmit="return confirm('Excluir este leitor?')">
+                        <button class="btn btn-danger btn-sm">Excluir</button>
+                    </form>
+                     {{/if}}
+                </td>
+            </tr>
+            {{else}}
+            <tr>
+                <td colspan="7">Nenhum leitor cadastrado.</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>

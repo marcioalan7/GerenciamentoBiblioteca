@@ -1,0 +1,47 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-4">
+        <h2>Categorias</h2>
+        {{#if ehAdmin}}
+        <a href="/categorias/cadastrar" 
+        class="btn btn-primary">
+        Nova categoria
+        </a>
+        {{/if}}
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each categorias}}
+            <tr>
+                <td>{{this.id}}</td>
+                <td>{{this.nome}}</td>
+                <td>{{this.descricao}}</td>
+                <td>
+                     {{#if ehAdmin}}
+                    <a href="/categorias/{{this.id}}/editar"
+                       class="btn btn-warning btn-sm">Editar</a>
+
+                    <form action="/categorias/{{this.id}}/excluir?_method=DELETE"
+                          method="POST" class="d-inline"
+                          onsubmit="return confirm('Excluir esta categoria?')">
+                        <button class="btn btn-danger btn-sm">Excluir</button>
+                    </form>
+                     {{/if}}
+                </td>
+            </tr>
+            {{else}}
+            <tr>
+                <td colspan="4">Nenhuma categoria cadastrada.</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>

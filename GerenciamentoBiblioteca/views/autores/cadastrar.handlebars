@@ -1,0 +1,27 @@
+<h2>Cadastrar autor</h2>
+
+<form action="/autores/cadastrar" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nome</label>
+        <input name="nome" class="form-control" maxlength="150" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Nacionalidade</label>
+        <input name="nacionalidade" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Data de nascimento</label>
+        <input name="dataNascimento" type="date" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Biografia</label>
+        <textarea name="biografia" class="form-control"></textarea>
+    </div>
+
+    <button class="btn btn-primary">
+        Cadastrar autor</button>
+    <a href="/autores" class="btn btn-secondary">Voltar</a>
+</form>

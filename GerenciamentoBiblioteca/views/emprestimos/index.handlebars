@@ -1,0 +1,53 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-4">
+        <h2>Empréstimos</h2>
+        {{#if ehAdmin}}
+        <a href="/emprestimos/cadastrar"
+         class="btn btn-primary">
+         Novo empréstimo
+         </a>
+         {{/if}}
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Leitor</th>
+                <th>Livro</th>
+                <th>Data do empréstimo</th>
+                <th>Devolução prevista</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each emprestimos}}
+            <tr>
+                <td>{{this.id}}</td>
+                <td>{{this.leitor.nome}}</td>
+                <td>{{this.livro.titulo}}</td>
+                <td>{{this.dataEmprestimo}}</td>
+                <td>{{this.dataDevolucaoPrevista}}</td>
+                <td>{{this.status}}</td>
+                <td>
+                     {{#if ehAdmin}}
+                    <a href="/emprestimos/{{this.id}}/editar"
+                       class="btn btn-warning btn-sm">Editar</a>
+
+                    <form action="/emprestimos/{{this.id}}/excluir?_method=DELETE"
+                          method="POST" class="d-inline"
+                          onsubmit="return confirm('Excluir este empréstimo?')">
+                        <button class="btn btn-danger btn-sm">Excluir</button>
+                    </form>
+                     {{/if}}
+                </td>
+            </tr>
+            {{else}}
+            <tr>
+                <td colspan="7">Nenhum empréstimo cadastrado.</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,65 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-4">
+        <h2>Livros</h2>
+        {{#if ehAdmin}}
+        <a href="/livros/cadastrar"
+         class="btn btn-primary">
+         Novo livro
+         {{/if}}
+         </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>ISBN</th>
+                    <th>Ano</th>
+                    <th>Quantidade</th>
+                    <th>Editora</th>
+                    <th>Categoria</th>
+                    <th>Autores</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each livros}}
+                <tr>
+                    <td>{{this.id}}</td>
+                    <td>{{this.titulo}}</td>
+                    <td>{{this.isbn}}</td>
+                    <td>{{this.anoPublicacao}}</td>
+                    <td>{{this.quantidade}}</td>
+                    <td>{{this.editora.nome}}</td>
+                    <td>{{this.categoria.nome}}</td>
+                    <td>
+                        {{#each this.autores}}
+                            {{this.nome}}<br>
+                        {{else}}
+                            Sem autor
+                        {{/each}}
+                    </td>
+                    <td>
+                         {{#if ehAdmin}}
+                        <a href="/livros/{{this.id}}/editar"
+                           class="btn btn-warning btn-sm">Editar</a>
+
+                        <form action="/livros/{{this.id}}/excluir?_method=DELETE"
+                              method="POST" class="d-inline"
+                              onsubmit="return confirm('Excluir este livro?')">
+                            <button class="btn btn-danger btn-sm">Excluir</button>
+                        </form>
+                         {{/if}}
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="9">Nenhum livro cadastrado.</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>

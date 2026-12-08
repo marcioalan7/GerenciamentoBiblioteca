@@ -1,0 +1,31 @@
+<div class="container mt-4">
+    <h2>Editar autor</h2>
+
+    <form action="/autores/{{autor.id}}/editar" method="POST">
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input type="text" name="nome" class="form-control"
+                   value="{{autor.nome}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nacionalidade</label>
+            <input type="text" name="nacionalidade" class="form-control"
+                   value="{{autor.nacionalidade}}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Data de nascimento</label>
+            <input type="date" name="dataNascimento" class="form-control"
+                   value="{{autor.dataNascimento}}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Biografia</label>
+            <textarea name="biografia" class="form-control">{{autor.biografia}}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        <a href="/autores" class="btn btn-secondary">Voltar</a>
+    </form>
+</div>

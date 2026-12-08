@@ -1,0 +1,36 @@
+<h2>Registrar empréstimo</h2>
+
+<form action="/emprestimos/cadastrar" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Leitor</label>
+        <select name="leitorId" class="form-select" required>
+            <option value="">Selecione um leitor</option>
+            {{#each leitores}}
+                <option value="{{id}}">{{nome}}</option>
+            {{/each}}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Livro</label>
+        <select name="livroId" class="form-select" required>
+            <option value="">Selecione um livro</option>
+            {{#each livros}}
+                <option value="{{id}}">{{titulo}}</option>
+            {{/each}}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Data do empréstimo</label>
+        <input type="date" name="dataEmprestimo" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Devolução prevista</label>
+        <input type="date" name="dataDevolucaoPrevista" class="form-control" required>
+    </div>
+
+    <button class="btn btn-primary">Registrar empréstimo</button>
+    <a href="/emprestimos" class="btn btn-secondary">Voltar</a>
+</form>

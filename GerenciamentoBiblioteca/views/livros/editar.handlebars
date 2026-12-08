@@ -1,0 +1,73 @@
+<div class="container mt-4">
+    <h2>Editar livro</h2>
+
+    <form action="/livros/{{livro.id}}/editar" method="POST">
+        <div class="mb-3">
+            <label class="form-label">Título</label>
+            <input type="text" name="titulo" class="form-control"
+                   value="{{livro.titulo}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">ISBN</label>
+            <input type="text" name="isbn" class="form-control"
+                   maxlength="20" value="{{livro.isbn}}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Ano de publicação</label>
+            <input type="number" name="anoPublicacao" class="form-control"
+                   value="{{livro.anoPublicacao}}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Quantidade</label>
+            <input type="number" name="quantidade" class="form-control"
+                   value="{{livro.quantidade}}" min="0" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Descrição</label>
+            <textarea name="descricao" class="form-control">{{livro.descricao}}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Editora</label>
+            <select name="editoraId" class="form-select">
+                <option value="">Selecione uma editora</option>
+                {{#each editoras}}
+                    <option value="{{this.id}}" {{#if this.selecionado}}selected{{/if}}>
+                        {{this.nome}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Categoria</label>
+            <select name="categoriaId" class="form-select">
+                <option value="">Selecione uma categoria</option>
+                {{#each categorias}}
+                    <option value="{{this.id}}" {{#if this.selecionado}}selected{{/if}}>
+                        {{this.nome}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Autores</label>
+            <select name="autoresIds" class="form-select" multiple>
+                {{#each autores}}
+                    <option value="{{this.id}}" {{#if this.selecionado}}selected{{/if}}>
+                        {{this.nome}}
+                    </option>
+                {{/each}}
+            </select>
+            <small class="text-muted">Segure Ctrl para selecionar mais de um autor.</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        <a href="/livros" class="btn btn-secondary">Voltar</a>
+    </form>
+</div>

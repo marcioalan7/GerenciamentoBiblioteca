@@ -1,0 +1,19 @@
+<div class="container mt-4">
+    <h2>Editar categoria</h2>
+
+    <form action="/categorias/{{categoria.id}}/editar" method="POST">
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input type="text" name="nome" class="form-control"
+                   value="{{categoria.nome}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Descrição</label>
+            <textarea name="descricao" class="form-control">{{categoria.descricao}}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        <a href="/categorias" class="btn btn-secondary">Voltar</a>
+    </form>
+</div>

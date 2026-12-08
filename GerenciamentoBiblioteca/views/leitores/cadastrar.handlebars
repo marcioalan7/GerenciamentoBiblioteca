@@ -1,0 +1,31 @@
+<h2>Cadastrar leitor</h2>
+
+<form action="/leitores/cadastrar" method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nome completo</label>
+        <input name="nome" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">E-mail</label>
+        <input name="email" type="email" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Telefone</label>
+        <input name="telefone" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Documento</label>
+        <input name="documento" class="form-control" maxlength="20" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Endereço</label>
+        <input name="endereco" class="form-control">
+    </div>
+
+    <button class="btn btn-primary">Cadastrar leitor</button>
+    <a href="/leitores" class="btn btn-secondary">Voltar</a>
+</form>

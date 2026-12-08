@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Biblioteca</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                Biblioteca
+            </a>
+
+            <div class="navbar-nav">
+                <a class="nav-link" href="/">Início</a>
+                <a class="nav-link" href="/livros">Livros</a>
+            </div>
+
+            <div class="ms-auto">
+            {{#if usuario}}
+                <span class="text-white me-3">
+                    Olá, {{usuario.nome}}
+                </span>
+
+                <form action="/logout" method="POST" class="d-inline">
+                    <button type="submit" class="btn btn-outline-light btn-sm">
+                        Sair
+                    </button>
+                </form>
+            {{/if}}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        {{{body}}}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

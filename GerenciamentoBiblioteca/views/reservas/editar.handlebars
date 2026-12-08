@@ -1,0 +1,48 @@
+<div class="container mt-4">
+    <h2>Editar reserva</h2>
+
+    <form action="/reservas/{{reserva.id}}/editar" method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Leitor</label>
+            <select name="leitorId" class="form-select" required>
+                {{#each leitores}}
+                    <option value="{{id}}" {{#if selecionado}}selected{{/if}}>
+                        {{nome}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Livro</label>
+            <select name="livroId" class="form-select" required>
+                {{#each livros}}
+                    <option value="{{id}}" {{#if selecionado}}selected{{/if}}>
+                        {{titulo}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Data de expiração</label>
+            <input type="date" name="dataExpiracao"
+                   class="form-control"
+                   value="{{reserva.dataExpiracaoInput}}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+                <option value="pendente" {{#if reserva.statusPendente}}selected{{/if}}>Pendente</option>
+                <option value="confirmada" {{#if reserva.statusConfirmada}}selected{{/if}}>Confirmada</option>
+                <option value="cancelada" {{#if reserva.statusCancelada}}selected{{/if}}>Cancelada</option>
+                <option value="expirada" {{#if reserva.statusExpirada}}selected{{/if}}>Expirada</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        <a href="/reservas" class="btn btn-secondary">Voltar</a>
+    </form>
+</div>

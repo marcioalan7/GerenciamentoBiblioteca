@@ -1,0 +1,51 @@
+<div class="container mt-4">
+    <h2>Editar empréstimo</h2>
+
+    <form action="/emprestimos/{{emprestimo.id}}/editar" method="POST">
+        <div class="mb-3">
+            <label class="form-label">Leitor</label>
+            <select name="leitorId" class="form-select" required>
+                {{#each leitores}}
+                    <option value="{{this.id}}" {{#if this.selecionado}}selected{{/if}}>
+                        {{this.nome}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Livro</label>
+            <select name="livroId" class="form-select" required>
+                {{#each livros}}
+                    <option value="{{this.id}}" {{#if this.selecionado}}selected{{/if}}>
+                        {{this.titulo}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Data do empréstimo</label>
+            <input type="date" name="dataEmprestimo" class="form-control"
+                   value="{{emprestimo.dataEmprestimo}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Devolução prevista</label>
+            <input type="date" name="dataDevolucaoPrevista" class="form-control"
+                   value="{{emprestimo.dataDevolucaoPrevista}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+                <option value="ativo" {{#if emprestimo.statusAtivo}}selected{{/if}}>Ativo</option>
+                <option value="devolvido" {{#if emprestimo.statusDevolvido}}selected{{/if}}>Devolvido</option>
+                <option value="atrasado" {{#if emprestimo.statusAtrasado}}selected{{/if}}>Atrasado</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        <a href="/emprestimos" class="btn btn-secondary">Voltar</a>
+    </form>
+</div>

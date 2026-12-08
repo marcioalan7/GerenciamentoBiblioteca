@@ -1,0 +1,38 @@
+<div class="container mt-4">
+    <h2>Editar leitor</h2>
+
+    <form action="/leitores/{{leitor.id}}/editar" method="POST">
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input type="text" name="nome" class="form-control"
+                   value="{{leitor.nome}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">E-mail</label>
+            <input type="email" name="email" class="form-control"
+                   value="{{leitor.email}}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Telefone</label>
+            <input type="text" name="telefone" class="form-control"
+                   value="{{leitor.telefone}}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Documento</label>
+            <input type="text" name="documento" class="form-control"
+                   value="{{leitor.documento}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Endereço</label>
+            <input type="text" name="endereco" class="form-control"
+                   value="{{leitor.endereco}}">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        <a href="/leitores" class="btn btn-secondary">Voltar</a>
+    </form>
+</div>

@@ -1,0 +1,51 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-4">
+        <h2>Editoras</h2>
+        {{#if ehAdmin}}
+        <a href="/editoras/cadastrar"
+         class="btn btn-primary">
+         Nova editora
+         </a>
+         {{/if}}
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CNPJ</th>
+                <th>E-mail</th>
+                <th>Telefone</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each editoras}}
+            <tr>
+                <td>{{this.id}}</td>
+                <td>{{this.nome}}</td>
+                <td>{{this.cnpj}}</td>
+                <td>{{this.email}}</td>
+                <td>{{this.telefone}}</td>
+                <td>
+                    {{#if ehAdmin}}
+                    <a href="/editoras/{{this.id}}/editar"
+                       class="btn btn-warning btn-sm">Editar</a>
+
+                    <form action="/editoras/{{this.id}}/excluir?_method=DELETE"
+                          method="POST" class="d-inline"
+                          onsubmit="return confirm('Excluir esta editora?')">
+                        <button class="btn btn-danger btn-sm">Excluir</button>
+                    </form>
+                    {{/if}}
+                </td>
+            </tr>
+            {{else}}
+            <tr>
+                <td colspan="6">Nenhuma editora cadastrada.</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>

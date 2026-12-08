@@ -1,0 +1,82 @@
+<div class="mb-4">
+    <h2>Cadastrar novo livro</h2>
+    <p class="text-secondary">
+        Preencha as informações para adicionar um livro à biblioteca.
+    </p>
+</div>
+
+{{#if erro}}
+    <div class="alert alert-danger">
+        {{erro}}
+    </div>
+{{/if}}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form action="/livros/cadastrar" method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Título</label>
+                <input
+                    type="text"
+                    name="titulo"
+                    class="form-control"
+                    placeholder="Digite o título do livro"
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">ISBN</label>
+                <input
+                    type="text"
+                    name="isbn"
+                    class="form-control"
+                    placeholder="Digite o ISBN"
+                >
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Ano de publicação</label>
+                    <input
+                        type="number"
+                        name="anoPublicacao"
+                        class="form-control"
+                    >
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Quantidade</label>
+                    <input
+                        type="number"
+                        name="quantidade"
+                        class="form-control"
+                        min="0"
+                        value="0"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Descrição</label>
+                <textarea
+                    name="descricao"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Descreva o livro"
+                ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Cadastrar livro
+            </button>
+
+            <a href="/livros" class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+    </div>
+</div>
