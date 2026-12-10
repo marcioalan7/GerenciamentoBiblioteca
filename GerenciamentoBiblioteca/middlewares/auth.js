@@ -3,6 +3,12 @@ function verificarAutenticacao(req, res, next) {
         return next();
     }
 
+    if (req.path.startsWith('/api/')) {
+        return res.status(401).json({
+            erro: 'Não autenticado. Faça login para continuar.'
+        });
+    }
+
     return res.redirect('/login');
 }
 

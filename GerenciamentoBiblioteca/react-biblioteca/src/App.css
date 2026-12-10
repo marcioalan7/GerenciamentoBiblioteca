@@ -1,0 +1,28 @@
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    color: #172554;
+    font-weight: bold;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-header {
+    background-color: #172554 !important;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.card-footer {
+    padding: 15px;
+    font-weight: bold;
+}

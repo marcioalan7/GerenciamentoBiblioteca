@@ -5,8 +5,8 @@
         <a href="/livros/cadastrar"
          class="btn btn-primary">
          Novo livro
-         {{/if}}
          </a>
+         {{/if}}
     </div>
 
     <div class="table-responsive">
@@ -42,7 +42,7 @@
                         {{/each}}
                     </td>
                     <td>
-                         {{#if ehAdmin}}
+                         {{#if ../ehAdmin}}
                         <a href="/livros/{{this.id}}/editar"
                            class="btn btn-warning btn-sm">Editar</a>
 
